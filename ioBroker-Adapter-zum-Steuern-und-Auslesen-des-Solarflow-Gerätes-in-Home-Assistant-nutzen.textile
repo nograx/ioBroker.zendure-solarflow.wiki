@@ -34,7 +34,7 @@ Leider müssen die zu verarbeitenden Entitäten/States manuell konfiguriert werd
   sensor:
     - name: "Solar Input Power"
       unique_id: "YYY.solarInputPower"
-      state_topic: "zendure-solarflow/0/XXX/YYY solarInputPower"
+      state_topic: "zendure-solarflow/0/XXX/YYY/solarInputPower"
       unit_of_measurement: "W"
       value_template: '{{ value }}'
       icon: "mdi:solar-power-variant"
