@@ -24,71 +24,70 @@ In Home Assistant muss die "**MQTT**"-Integration installiert werden. Hier gebt 
 
 Leider müssen die zu verarbeitenden Entitäten/States manuell konfiguriert werden. Dazu müsst ihr die **configuration.yaml** anpassen. Dies könnt ihr am einfachsten mit dem **"File editor"-Addon**. Im Editor dann oben links auf den Ordner klicken und die **configuration.yaml** suchen und öffnen. Falls noch nicht existent, müsst ihr hier noch eine Konfiguration mit "mqtt:" hinzufügen. Darunter könnt ihr dann für jeden "Sensor" und jeden "Control Parameter" eine Konfiguration anlegen. Hier mal ein vollständiges Beispiel inkl. "**solarInputPower**" (Sensor) und "**setOutputLimit**" (Control):
 
-> `
-mqtt:
 
-  sensor:
-
-    - name: "SF.a Solar Input Power"
-
-      unique_id: "YYY.solarInputPower"
-
-      state_topic: "zendure-solarflow/0/XXX/YYY solarInputPower"
-
-      unit_of_measurement: "W"
-
-      value_template: '{{ value }}'
-
-      icon: "mdi:solar-power-variant"
-
-      force_update: true
-
-      device:
-
-        name: "SF.a"
-
-        identifiers: "YYY"
-
-        manufacturer: "Zendure"
-
-        model: "SolarFlow HUB 1200 Controller"
-
-  number:
-
-    - name: "SF.a Control of Output Limit"
-
-      unique_id: "YYY.setOutputLimit"
-
-      state_topic: "zendure-solarflow/0/XXX/YYY/control/setOutputLimit"
-
-      command_topic: "zendure-solarflow/0/XXX/YYY/control/setOutputLimit/set"
-
-      value_template: >
-
-        {{ int(value, 0) }}
-
-      min: 0.0
-
-      max: 800.0
-
-      step: 1.0
-
-      mode: "box"
-
-      unit_of_measurement: "W"
-
-      icon: "mdi:home-plus"
-
-      device:
-
-        name: "SF.a"
-
-        identifiers: "YYY"
-
-        manufacturer: "Zendure"
-
-        model: "SolarFlow HUB 1200 Controller"
-`
+>mqtt:
+>
+>  sensor:
+>
+>    - name: "SF.a Solar Input Power"
+>
+>      unique_id: "YYY.solarInputPower"
+>
+>      state_topic: "zendure-solarflow/0/XXX/YYY solarInputPower"
+>
+>      unit_of_measurement: "W"
+>
+>      value_template: '{{ value }}'
+>
+>      icon: "mdi:solar-power-variant"
+>
+>      force_update: true
+>
+>      device:
+>
+>        name: "SF.a"
+>
+>        identifiers: "YYY"
+>
+>        manufacturer: "Zendure"
+>
+>        model: "SolarFlow HUB 1200 Controller"
+>
+>  number:
+>
+>    - name: "SF.a Control of Output Limit"
+>
+>      unique_id: "YYY.setOutputLimit"
+>
+>      state_topic: "zendure-solarflow/0/XXX/YYY/control/setOutputLimit"
+>
+>      command_topic: "zendure-solarflow/0/XXX/YYY/control/setOutputLimit/set"
+>
+>      value_template: >
+>
+>        {{ int(value, 0) }}
+>
+>      min: 0.0
+>
+>      max: 800.0
+>
+>      step: 1.0
+>
+>      mode: "box"
+>
+>      unit_of_measurement: "W"
+>
+>      icon: "mdi:home-plus"
+>
+>      device:
+>
+>        name: "SF.a"
+>
+>        identifiers: "YYY"
+>
+>        manufacturer: "Zendure"
+>
+>        model: "SolarFlow HUB 1200 Controller"
 
 *XXX steht für die **Product ID** und YYY für den **Device Key**. Diese findet ihr wie bereits weiter oben erwähnt für das jeweilige Gerät unter Objekte im ioBroker.
 
