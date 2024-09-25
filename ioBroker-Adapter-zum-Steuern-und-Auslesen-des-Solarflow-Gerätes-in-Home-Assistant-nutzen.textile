@@ -1,6 +1,8 @@
 Ich möchte an dieser Stelle eine Anleitung bereitstellen, welche euch zeigt wie ihr Home Assistant in Kombination mit dem ioBroker Zendure Adapter verwenden könnt. Dies ermöglicht z.B. auch die Steuerung der Eingangs- und Ausgangsleistung, das Setzen der Lade und Entladelimits oder auch das Auslesen sämtlicher "Sensoren".
  
-Zu Beginn benötigt ihr natürlich eine ioBroker Instanz. In welcher Form ihr diese installiert bleibt natürlich euch überlassen. In meinem Fall habe ich einen Proxmox Server in welchem ich einfach einen weiteren virtuellen Server installiert habe (da mein Hauptsystem ioBroker ist, habe ich natürlich Home Assistant zusätzlich installiert). Aber auch eine Installation vom ioBroker auf demselben System wie Home Assistant ist grundsätzlich möglich. Hier muss natürlich geschaut werden, dass sich beide Systeme nicht in die Quere kommen (z.B. bei der Portbelegung).
+Zu Beginn benötigt ihr natürlich eine ioBroker Instanz. In welcher Form ihr diese installiert bleibt natürlich euch überlassen. In meinem Fall habe ich einen Proxmox Server in welchem ich einfach einen weiteren virtuellen Server installiert habe (da mein Hauptsystem ioBroker ist, habe ich natürlich Home Assistant zusätzlich installiert). 
+
+Aber auch eine Installation vom ioBroker auf demselben System wie Home Assistant ist grundsätzlich möglich. Hier muss natürlich geschaut werden, dass sich beide Systeme nicht in die Quere kommen (z.B. bei der Portbelegung).
 
 <h2>Konfiguration von ioBroker</h2>
 
