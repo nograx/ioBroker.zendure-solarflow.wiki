@@ -24,7 +24,7 @@ In Home Assistant muss die "**MQTT**"-Integration installiert werden. Hier gebt 
 
 Leider müssen die zu verarbeitenden Entitäten/States manuell konfiguriert werden. Dazu müsst ihr die **configuration.yaml** anpassen. Dies könnt ihr am einfachsten mit dem **"File editor"-Addon**. Im Editor dann oben links auf den Ordner klicken und die **configuration.yaml** suchen und öffnen. Falls noch nicht existent, müsst ihr hier noch eine Konfiguration mit "mqtt:" hinzufügen. Darunter könnt ihr dann für jeden "Sensor" und jeden "Control Parameter" eine Konfiguration anlegen. Hier mal ein vollständiges Beispiel inkl. "**solarInputPower**" (Sensor) und "**setOutputLimit**" (Control):
 
-`
+> `
 mqtt:
 
   sensor:
