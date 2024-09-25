@@ -2,28 +2,31 @@ Ich möchte an dieser Stelle eine Anleitung bereitstellen, welche euch zeigt wie
  
 Zu Beginn benötigt ihr natürlich eine ioBroker Instanz. In welcher Form ihr diese installiert bleibt natürlich euch überlassen. In meinem Fall habe ich einen Proxmox Server in welchem ich einfach einen weiteren virtuellen Server installiert habe (da mein Hauptsystem ioBroker ist, habe ich natürlich Home Assistant zusätzlich installiert). Aber auch eine Installation vom ioBroker auf demselben System wie Home Assistant ist grundsätzlich möglich. Hier muss natürlich geschaut werden, dass sich beide Systeme nicht in die Quere kommen (z.B. bei der Portbelegung).
 
-## Konfiguration von ioBroker
+<h2>Konfiguration von ioBroker</h2>
 
 Sobald das ioBroker System läuft benötigt ihr 2 Adapter:
-1. "zendure-solarflow". Dazu bitte auch unbedingt die Readme hier vom Adapter lesen, denn beim Setzen der Ausgangsleistung ist eine wichtige Einstellung in der Zendure App nötig. Der Adapter sollte dann in den Einstellungen eingerichtet werden und schaut bitte ob die Verbindung klappt. Ihr solltet dann unter "Objekte" und "zendure-solarflow.0" einen Objekt-Baum mit euren verbundenen Zendure Solarflow Geräten sehen. Hier könnt ihr euch vorab schon mal die Product IDs und den Device Key merken.
+#1 "zendure-solarflow". Dazu bitte auch unbedingt die Readme hier vom Adapter lesen, denn beim Setzen der Ausgangsleistung ist eine wichtige Einstellung in der Zendure App nötig. Der Adapter sollte dann in den Einstellungen eingerichtet werden und schaut bitte ob die Verbindung klappt. Ihr solltet dann unter "Objekte" und "zendure-solarflow.0" einen Objekt-Baum mit euren verbundenen Zendure Solarflow Geräten sehen. Hier könnt ihr euch vorab schon mal die Product IDs und den Device Key merken.
 
-2. Der zweite Adapter den ihr benötigt ist „MQTT Broker/Client“. Mit diesem möchten wir die "states" vom Zendure Adapter für die Home Assistant Installation bereitstellen. Achtet hier auf die IP und Port Einstellungen und merkt euch diese. Außerdem ist es wichtig bei "**Maske zum Bekanntgeben eigener States**" die Instanz vom Zendure Solarflow Adapter angegeben wird. Außerdem sind die 3 Einstellungen "**Nachrichten ohne 'retain'-Flag senden**", "**Unterschiedliche Topic Namen für setzen und lesen nutzen**" und "**Sende auch Zustände (ack=true)**" zu aktivieren.
+#2 Der zweite Adapter den ihr benötigt ist „MQTT Broker/Client“. Mit diesem möchten wir die "states" vom Zendure Adapter für die Home Assistant Installation bereitstellen. Achtet hier auf die IP und Port Einstellungen und merkt euch diese. Außerdem ist es wichtig bei "**Maske zum Bekanntgeben eigener States**" die Instanz vom Zendure Solarflow Adapter angegeben wird. Außerdem sind die 3 Einstellungen "**Nachrichten ohne 'retain'-Flag senden**", "**Unterschiedliche Topic Namen für setzen und lesen nutzen**" und "**Sende auch Zustände (ack=true)**" zu aktivieren.
 
 Screenshots:
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-1.png?raw=true(Screenshot 1)!
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-2.png?raw=true(Screenshot 2)!
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-3.png?raw=true(Screenshot 3)!
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-4.png?raw=true(Screenshot 4)!
+<img alt="Screenshot 1" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-1.png?raw=true" width="500">
 
-## Konfiguration von Home Assistant
+<img alt="Screenshot 2" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-2.png?raw=true" width="500">
+
+<img alt="Screenshot 3" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-3.png?raw=true" width="500">
+
+<img alt="Screenshot 4" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-4.png?raw=true" width="500">
+
+<h2>Konfiguration von Home Assistant</h2>
 
 In Home Assistant muss die "**MQTT**"-Integration installiert werden. Hier gebt ihr dann die Verbindungsdaten eures MQTT Brokers in ioBroker an. Erscheint keine Fehlermeldung war die Verbindung erfolgreich. 
 
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-5.png?raw=true(Screenshot 5)!
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-6.png?raw=true(Screenshot 6)!
+<img alt="Screenshot 5" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-5.png?raw=true" width="500">
+
+<img alt="Screenshot 6" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-6.png?raw=true" width="300">
 
 Leider müssen die zu verarbeitenden Entitäten/States manuell konfiguriert werden. Dazu müsst ihr die **configuration.yaml** anpassen. Dies könnt ihr am einfachsten mit dem **"File editor"-Addon**. Im Editor dann oben links auf den Ordner klicken und die **configuration.yaml** suchen und öffnen. Falls noch nicht existent, müsst ihr hier noch eine Konfiguration mit "mqtt:" hinzufügen. Darunter könnt ihr dann für jeden "Sensor" und jeden "Control Parameter" eine Konfiguration anlegen. Hier mal ein vollständiges Beispiel inkl. "**solarInputPower**" (Sensor) und "**setOutputLimit**" (Control):
-
 
 <pre><code>mqtt:
   sensor:
@@ -64,6 +67,6 @@ Leider müssen die zu verarbeitenden Entitäten/States manuell konfiguriert werd
 
 Nun die Datei speichern und unter Entwicklerwerkzeuge die Konfiguration prüfen und neustarten. Anschließend sollte unter MQTT bzw. unter Geräte eurer entsprechendes Solarflow Device mit den konfigurierten Sensoren auftauchen. Weitere Sensoren oder Control-Parameter könnt ihr dann noch nach Belieben in der **configuration.yaml** hinzufügen.
 
-!https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-7.png?raw=true(Screenshot 7)!
+<img alt="Screenshot 7" src="https://github.com/nograx/ioBroker.zendure-solarflow/blob/main/Screenshots/ioBroker-HA-7.png?raw=true" width="300">
 
 Werte die ihr händisch und später dann per Automation z.B. in setOutputLimit setzt werden dann an ioBroker übertragen und von da aus dann zur Zendure Cloud.
